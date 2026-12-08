@@ -62,8 +62,8 @@ description: AutoLog 의 금액 · 환율 · 환전 규칙 — 서버가 문자�
 | 성공 (201)                               | **새 키**        | 같은 금액으로 또 하는 것은 새 주문이다 |
 | 그 밖의 4xx (`A002`, `O002`, `C001` …)   | **새 키**        | 서버가 거절했다. 고친 요청은 새 요청   |
 
-- 키는 `crypto.randomUUID()` 로 만들고, 폼 값의 fingerprint(예: `JSON.stringify(body)`)가 같은 동안 유지하는 훅으로 관리한다.
-- 같은 키로 재시도 중이면 버튼 문구로 알린다(예: "같은 요청으로 다시 시도").
+- 직접 구현하지 말고 `useIdempotentMutation`(`@/shared/api`)을 쓴다. 요청 시점에 `crypto.randomUUID()` 로 키를 만들고, 직전 요청이 "같은 키 유지" 에러로 끝났고 사용자 · 바디가 같을 때만 그 키를 다시 쓴다(`canRetryWithSameKey`). 예: `features/deposit/model/use-deposit.ts`.
+- 같은 키로 재시도 중이면 버튼 문구로 알린다(예: "같은 요청으로 다시 시도", `isRetryFor(body)`).
 - 제출 중에는 버튼을 비활성화해 이중 클릭을 막는다. 멱등성 키가 있어도 UI 에서 한 번 더 막는다.
 - mutation 은 `onSettled` 에서 잔액 쿼리를 invalidate 한다.
 
