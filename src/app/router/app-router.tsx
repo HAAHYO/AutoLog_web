@@ -2,6 +2,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 
 import { HomePage } from '@/pages/home';
 import { NotFoundPage } from '@/pages/not-found';
+import { WalletPage } from '@/pages/wallet';
 
 import { RootLayout } from './root-layout';
 
@@ -12,6 +13,7 @@ const router = createBrowserRouter([
     element: <RootLayout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'wallet', element: <WalletPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

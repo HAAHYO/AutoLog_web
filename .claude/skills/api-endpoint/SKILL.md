@@ -104,11 +104,13 @@ export async function deposit(body: DepositRequest, idempotencyKey: string) {
 ### 에러
 
 서버 에러 바디는 `{ code, message, errors: [{ field, reason }] }` 다. 화면 분기는 HTTP 상태가 아니라 `code` 로 한다.
+`apiClient` 인터셉터가 에러를 `ApiError`(서버 응답) · `NetworkError`(응답 없음)로 바꾸고, 문구는 `describeError` · `ErrorAlert`(`@/shared/ui`)가 만든다. 새 코드의 안내 문구는 `shared/api/errors.ts` 의 `HINTS` 에 추가한다.
 
 | code          | 상태 | 화면 처리                                         |
 | ------------- | ---- | ------------------------------------------------- |
 | `A002`        | 422  | 잔액 부족 — 충전 안내                             |
 | `O002`        | 422  | 금액이 너무 작음 — 받을 외화가 0                  |
+| `A005`        | 422  | 잔액 한도 초과 — 금액을 줄이라고 안내             |
 | `R002`        | 503  | 시세 없음/지연 — 시세 연결 상태 안내              |
 | `I002`        | 409  | 같은 요청 처리 중 — **같은 키로** 잠시 후 재시도  |
 | `I003`        | 422  | 같은 키로 다른 요청 — 버그. 키 관리 코드를 고친다 |

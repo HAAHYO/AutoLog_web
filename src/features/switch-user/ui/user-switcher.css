@@ -1,0 +1,26 @@
+.user-switcher {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.user-switcher__label {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.user-switcher__input {
+  width: 4.5rem;
+  height: 2.5rem;
+  padding: 0 0.625rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: right;
+}
+
+.user-switcher__input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}

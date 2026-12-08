@@ -1,3 +1,51 @@
+/* 디자인 토큰. 컴포넌트는 색 · 모서리 값을 직접 쓰지 말고 이 변수만 쓴다. */
+:root {
+  color-scheme: light;
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eef0f3;
+  --color-border: #dde1e6;
+  --color-text: #191f28;
+  --color-text-muted: #6b7684;
+  --color-primary: #2f6fed;
+  --color-primary-hover: #1f5ad6;
+  --color-on-primary: #ffffff;
+  --color-focus: #2f6fed;
+  --color-success: #0f8a5f;
+  --color-success-bg: #e6f6ef;
+  --color-danger: #c62f3b;
+  --color-danger-bg: #fdecee;
+  /* 국내 시세 관례: 상승 빨강, 하락 파랑 */
+  --color-rise: #e0313f;
+  --color-fall: #2f6fed;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #111418;
+    --color-surface: #1a1e24;
+    --color-surface-muted: #262b33;
+    --color-border: #2f353e;
+    --color-text: #e9ecef;
+    --color-text-muted: #9aa4b1;
+    --color-primary: #4c84f5;
+    --color-primary-hover: #6797f7;
+    --color-focus: #6797f7;
+    --color-success: #4cc792;
+    --color-success-bg: #12302a;
+    --color-danger: #ff7b86;
+    --color-danger-bg: #3a1c20;
+    --color-rise: #ff6b75;
+    --color-fall: #6797f7;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -6,6 +54,8 @@
 
 body {
   margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
   font-family:
     system-ui,
     -apple-system,
@@ -13,4 +63,14 @@ body {
     'Apple SD Gothic Neo',
     'Malgun Gothic',
     sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--color-primary);
+}
+
+/* 금액 · 환율 숫자는 자릿수를 맞춘다. */
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
